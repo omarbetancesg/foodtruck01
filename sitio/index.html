@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     CAMBIAR ANTES DE PUBLICAR:
+       1. TU-DOMINIO.com  -> tu dominio real (3 lugares abajo)
+       2. Telefono, correo e Instagram (en el pie de la pagina)
+       3. El nombre "La Bandera" si vas a usar otro
+     ============================================================ -->
+
+<meta name="description" content="Food truck de comida dominicana en Gastonia, NC. Mangu con los tres golpes, la bandera, pica pollo, yaroa y sancocho los fines de semana. Catering para eventos en todo Gaston County.">
+<meta name="theme-color" content="#0C2419">
+<link rel="canonical" href="https://TU-DOMINIO.com/">
+
+<!-- Como se ve el enlace al compartirlo por WhatsApp, Facebook e Instagram -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bandera Food Truck">
+<meta property="og:title" content="La Bandera — Comida dominicana sobre ruedas en Gastonia, NC">
+<meta property="og:description" content="Arroz, habichuelas guisadas y carne. Cocinado en caldero, no en microondas. Buscamos donde tu trabajas.">
+<meta property="og:url" content="https://TU-DOMINIO.com/">
+<meta property="og:locale" content="es_US">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Bandera — Comida dominicana sobre ruedas en Gastonia, NC">
+<meta name="twitter:description" content="Arroz, habichuelas guisadas y carne. Cocinado en caldero, no en microondas.">
+
+<!-- Falta: una foto del truck o de un plato, 1200x630px, guardada como og-image.jpg
+     Cuando la tengas, descomenta estas dos lineas:
+<meta property="og:image" content="https://TU-DOMINIO.com/og-image.jpg">
+<meta name="twitter:image" content="https://TU-DOMINIO.com/og-image.jpg">
+-->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230C2419'/%3E%3Ctext y='.9em' font-size='78' x='11'%3E%F0%9F%8D%9B%3C/text%3E%3C/svg%3E">
+
+<!-- Datos para Google: ficha de negocio local. Actualiza telefono y horario. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "La Bandera Food Truck",
+  "description": "Food truck de comida dominicana en Gastonia, Carolina del Norte.",
+  "servesCuisine": ["Dominican", "Caribbean", "Latin American"],
+  "priceRange": "$$",
+  "url": "https://TU-DOMINIO.com/",
+  "telephone": "+1-704-555-0142",
+  "email": "hola@labanderatruck.com",
+  "currenciesAccepted": "USD",
+  "paymentAccepted": "Efectivo, Tarjeta, Zelle, Cash App",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gastonia",
+    "addressRegion": "NC",
+    "postalCode": "28052",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Gastonia" },
+    { "@type": "AdministrativeArea", "name": "Gaston County, North Carolina" }
+  ],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "06:30", "closes": "10:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "14:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "18:00" }
+  ]
+}
+</script>
+<title>La Bandera Food Truck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Karla:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+  /* ============================================================
+     LA BANDERA — food truck dominicano, Gastonia NC
+     Mundo visual: colmado de noche. Verde botella profundo,
+     luz cálida de bombilla, rótulo pintado a mano.
+     Tema único deliberado (una marca de restaurante se compromete
+     con un look); todo color se pinta explícitamente.
+     ============================================================ */
+
+  :root {
+    --verde-noche:  #0C2419;  /* fondo, verde botella casi negro */
+    --verde-hoja:   #143A28;  /* superficies elevadas */
+    --verde-borde:  #24583D;  /* filetes y divisiones */
+    --crema:        #F4E9D2;  /* texto principal, crema de arroz */
+    --crema-tenue:  #B9AF98;  /* texto secundario, crema desaturada */
+    --achiote:      #FF6B1A;  /* acento caliente: sazón, fritura */
+    --maduro:       #F2C14E;  /* acento dorado: plátano maduro */
+
+    --max: 1080px;
+    --paso: clamp(4.5rem, 9vw, 7rem);
+
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--verde-noche);
+    color: var(--crema);
+    font-family: "Karla", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* textura de metal pintado + luz de bombilla arriba */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% -8%, rgba(242,193,78,.16), transparent 68%),
+      repeating-linear-gradient(103deg, rgba(255,255,255,.016) 0 2px, transparent 2px 6px);
+  }
+
+  .capa { position: relative; z-index: 1; }
+
+  a { color: inherit; }
+  :focus-visible {
+    outline: 3px solid var(--maduro);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+  .env {
+    width: min(100% - 2.5rem, var(--max));
+    margin-inline: auto;
+  }
+
+  /* ---- etiquetas / eyebrows ---------------------------------- */
+  .rotulo {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--achiote);
+    margin: 0;
+  }
+
+  .titulo-seccion {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+    line-height: 1.06;
+    letter-spacing: -.005em;
+  }
+
+  /* =============== HERO: rótulo pintado ======================= */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.6rem;
+    padding: clamp(3rem, 7vw, 5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .placa {
+    border: 3px solid var(--maduro);
+    box-shadow: 0 0 0 1px var(--verde-noche), 0 0 0 5px var(--maduro);
+    background: linear-gradient(176deg, #16402C, #0E2A1C);
+    padding: clamp(1.9rem, 5vw, 3.2rem) clamp(1.4rem, 5vw, 3.5rem);
+    max-width: 40rem;
+    transform: rotate(-.5deg);
+  }
+
+  .placa .pre {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: clamp(.95rem, 2.3vw, 1.15rem);
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--maduro);
+    margin: 0 0 .55rem;
+    padding-left: .38em;
+  }
+
+  .placa h1 {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(3.1rem, 12.5vw, 6rem);
+    line-height: .88;
+    color: var(--crema);
+    text-shadow: 4px 4px 0 var(--achiote);
+    margin: 0;
+  }
+
+  .placa .post {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: clamp(.9rem, 2.1vw, 1.05rem);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--crema-tenue);
+    margin: .9rem 0 0;
+    padding-left: .2em;
+  }
+
+  .lema {
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 2.3vw, 1.2rem);
+    color: var(--crema);
+    margin: 0;
+  }
+  .lema .en {
+    display: block;
+    margin-top: .45rem;
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--crema-tenue);
+  }
+
+  .botones { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+
+  .btn {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .82rem 1.7rem;
+    border: 2px solid var(--achiote);
+    background: var(--achiote);
+    color: #180B03;
+    transition: transform .12s ease, background .12s ease, color .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.hueco { background: transparent; color: var(--crema); border-color: var(--verde-borde); }
+  .btn.hueco:hover { border-color: var(--maduro); color: var(--maduro); }
+
+  /* =============== MARQUESINA (lateral del truck) ============= */
+  .marquesina {
+    border-block: 2px solid var(--verde-borde);
+    background: #0A1E14;
+    overflow: hidden;
+    padding: .72rem 0;
+    margin-bottom: var(--paso);
+  }
+  .cinta {
+    display: flex;
+    width: max-content;
+    animation: correr 34s linear infinite;
+  }
+  .cinta span {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--crema-tenue);
+    padding-inline: 1.15rem;
+    white-space: nowrap;
+  }
+  .cinta span::after { content: "  ★"; color: var(--achiote); }
+  @keyframes correr { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cinta { animation: none; }
+    * { scroll-behavior: auto !important; }
+  }
+
+  /* =============== SECCIONES ================================== */
+  section { padding-bottom: var(--paso); }
+  .cabecera-seccion { margin-bottom: 2.4rem; }
+  .cabecera-seccion .rotulo { margin-bottom: .5rem; }
+  .cabecera-seccion p {
+    max-width: 42rem;
+    color: var(--crema-tenue);
+    margin: .8rem 0 0;
+  }
+
+  /* ---- Pizarra de menú --------------------------------------- */
+  .pizarra {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 0 3.5rem;
+  }
+
+  .grupo { padding-top: .3rem; }
+  .grupo + .grupo { margin-top: 2.6rem; }
+
+  .grupo h3 {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--maduro);
+    padding-bottom: .55rem;
+    border-bottom: 2px solid var(--verde-borde);
+    margin-bottom: 1.15rem;
+  }
+
+  .plato { padding: .72rem 0; }
+  .plato + .plato { border-top: 1px solid rgba(36,88,61,.55); }
+
+  .linea {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+  }
+  .linea .nombre {
+    font-weight: 600;
+    font-size: 1.06rem;
+    color: var(--crema);
+  }
+  .linea .puntos {
+    flex: 1;
+    border-bottom: 1.5px dotted rgba(185,175,152,.42);
+    transform: translateY(-.28em);
+    min-width: 1.5rem;
+  }
+  .linea .precio {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.18rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--achiote);
+  }
+  .plato .desc {
+    display: block;
+    font-size: .92rem;
+    line-height: 1.5;
+    color: var(--crema-tenue);
+    margin-top: .18rem;
+    max-width: 30rem;
+  }
+  .estrella {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--verde-noche);
+    background: var(--maduro);
+    padding: .1rem .42rem;
+    margin-left: .45rem;
+    vertical-align: .12em;
+    white-space: nowrap;
+  }
+
+  /* ---- Horario semanal --------------------------------------- */
+  .semana {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+    gap: 1px;
+    background: var(--verde-borde);
+    border: 1px solid var(--verde-borde);
+  }
+  .dia {
+    background: var(--verde-hoja);
+    padding: 1.4rem 1.3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .dia .dow {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--maduro);
+    line-height: 1;
+  }
+  .dia .horas {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: .06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--achiote);
+  }
+  .dia .sitio { font-size: .97rem; font-weight: 600; margin-top: .3rem; }
+  .dia .nota { font-size: .87rem; color: var(--crema-tenue); }
+  .dia.cerrado { background: #0A1E14; }
+  .dia.cerrado .dow, .dia.cerrado .horas { color: var(--crema-tenue); }
+
+  .aviso-ruta {
+    margin-top: 1.3rem;
+    font-size: .93rem;
+    color: var(--crema-tenue);
+    display: flex;
+    gap: .6rem;
+    align-items: baseline;
+  }
+  .aviso-ruta strong { color: var(--crema); font-weight: 600; }
+
+  /* ---- Catering ---------------------------------------------- */
+  .catering {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+  @media (max-width: 780px) { .catering { grid-template-columns: 1fr; } }
+
+  .catering ul { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .95rem; }
+  .catering li { padding-left: 1.6rem; position: relative; }
+  .catering li::before {
+    content: "★";
+    position: absolute;
+    left: 0; top: .05em;
+    color: var(--achiote);
+    font-size: .85rem;
+  }
+
+  .cotizar {
+    border: 2px solid var(--maduro);
+    background: var(--verde-hoja);
+    padding: 1.9rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .cotizar h3 {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+  .cotizar p { margin: 0; font-size: .95rem; color: var(--crema-tenue); }
+  .cotizar .desde {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: .06em;
+    color: var(--maduro);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Historia ---------------------------------------------- */
+  .historia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+  @media (max-width: 780px) { .historia { grid-template-columns: 1fr; } }
+  .historia p { margin: 0 0 1.1rem; }
+  .historia p:last-child { margin-bottom: 0; }
+
+  .sellos { display: grid; gap: 1px; background: var(--verde-borde); border: 1px solid var(--verde-borde); }
+  .sello { background: var(--verde-hoja); padding: 1.1rem 1.25rem; }
+  .sello .k {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--crema-tenue);
+    display: block;
+    margin-bottom: .2rem;
+  }
+  .sello .v { font-weight: 600; font-size: 1rem; color: var(--crema); }
+
+  /* ---- Contacto / pie ---------------------------------------- */
+  .pie {
+    border-top: 3px solid var(--maduro);
+    background: #0A1E14;
+    padding: clamp(3rem, 6vw, 4.2rem) 0 2.4rem;
+  }
+  .contacto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2.4rem;
+    margin-bottom: 3rem;
+  }
+  .contacto .k {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: .82rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--achiote);
+    margin: 0 0 .55rem;
+  }
+  .contacto a, .contacto p { margin: 0; font-size: 1.05rem; text-decoration: none; }
+  .contacto a:hover { color: var(--maduro); }
+  .contacto .sub { font-size: .88rem; color: var(--crema-tenue); margin-top: .3rem; }
+
+  .cierre {
+    border-top: 1px solid var(--verde-borde);
+    padding-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: .85rem;
+    color: var(--crema-tenue);
+  }
+  .cierre .marca {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--crema);
+    letter-spacing: .02em;
+  }
+</style>
+
+</head>
+<body>
+<div class="capa">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero env">
+    <div class="placa">
+      <p class="pre">Comida Dominicana</p>
+      <h1>La Bandera</h1>
+      <p class="post">Food Truck · Gastonia, NC</p>
+    </div>
+
+    <p class="lema">
+      Arroz, habichuelas guisadas y carne. Cocinado en caldero, no en microondas.
+      Buscamos donde tú trabajas.
+      <span class="en">Real Dominican home cooking, cooked in a caldero. We come to where you work.</span>
+    </p>
+
+    <div class="botones">
+      <a class="btn" href="#menu">Ver el menú</a>
+      <a class="btn hueco" href="#donde">¿Dónde estamos hoy?</a>
+    </div>
+  </header>
+
+  <!-- ================= MARQUESINA ================= -->
+  <div class="marquesina" aria-hidden="true">
+    <div class="cinta">
+      <span>Mangú con los tres golpes</span><span>Pica pollo</span><span>Yaroa</span>
+      <span>Sancocho los domingos</span><span>Chicharrón de cerdo</span><span>Empanadas</span>
+      <span>Morir soñando</span><span>Tostones</span>
+      <span>Mangú con los tres golpes</span><span>Pica pollo</span><span>Yaroa</span>
+      <span>Sancocho los domingos</span><span>Chicharrón de cerdo</span><span>Empanadas</span>
+      <span>Morir soñando</span><span>Tostones</span>
+    </div>
+  </div>
+
+  <!-- ================= MENÚ ================= -->
+  <section id="menu" class="env">
+    <div class="cabecera-seccion">
+      <p class="rotulo">La pizarra</p>
+      <h2 class="titulo-seccion">Nueve platos. Ni uno más.</h2>
+      <p>
+        Un food truck que hace veinte cosas no hace ninguna bien. Estos nueve los hacemos todos
+        los días y los hacemos completos. <em>Nine dishes, done right — every single day.</em>
+      </p>
+    </div>
+
+    <div class="pizarra">
+      <div>
+        <div class="grupo">
+          <h3>Desayuno · 6:30–10 AM</h3>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Mangú con los Tres Golpes<span class="estrella">Nuestro plato</span></span>
+              <span class="puntos"></span>
+              <span class="precio">$12</span>
+            </div>
+            <span class="desc">Plátano majado con cebolla encurtida, salami frito, queso frito y huevo. El desayuno con el que se levanta el país.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Mangú solo</span>
+              <span class="puntos"></span>
+              <span class="precio">$7</span>
+            </div>
+            <span class="desc">Con cebolla encurtida y un huevo. Para el que sale corriendo.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Empanadas</span>
+              <span class="puntos"></span>
+              <span class="precio">$4</span>
+            </div>
+            <span class="desc">Pollo, res o queso. Fritas al momento, no recalentadas.</span>
+          </div>
+        </div>
+
+        <div class="grupo">
+          <h3>Bebidas</h3>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Morir Soñando</span>
+              <span class="puntos"></span>
+              <span class="precio">$5</span>
+            </div>
+            <span class="desc">Jugo de china con leche evaporada, bien frío. Si nunca lo has probado, empieza por aquí.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Jugo de Chinola</span>
+              <span class="puntos"></span>
+              <span class="precio">$4</span>
+            </div>
+            <span class="desc">Maracuyá natural. También hay de lechosa y de limón.</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grupo">
+          <h3>Almuerzo y cena · 11 AM–8 PM</h3>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">La Bandera<span class="estrella">La casa</span></span>
+              <span class="puntos"></span>
+              <span class="precio">$14</span>
+            </div>
+            <span class="desc">Arroz blanco, habichuelas guisadas rojas, tu carne y ensalada verde. El plato nacional, tal cual.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Pica Pollo con Tostones</span>
+              <span class="puntos"></span>
+              <span class="precio">$13</span>
+            </div>
+            <span class="desc">Pollo marinado en agrio de naranja, frito crujiente. Con tostones y salsa rosada.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Yaroa</span>
+              <span class="puntos"></span>
+              <span class="precio">$13</span>
+            </div>
+            <span class="desc">Papa o plátano maduro en capas con carne, queso derretido y salsas. El plato favorito de todo el que nunca había comido dominicano.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Chicharrón de Cerdo</span>
+              <span class="puntos"></span>
+              <span class="precio">$15</span>
+            </div>
+            <span class="desc">Cerdo frito con su cuerito. Con yuca hervida y cebolla encurtida.</span>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Sancocho<span class="estrella">Sáb y Dom</span></span>
+              <span class="puntos"></span>
+              <span class="precio">$16</span>
+            </div>
+            <span class="desc">Siete carnes, víveres y el caldo espeso. Se cocina de madrugada y se acaba cuando se acaba.</span>
+          </div>
+        </div>
+
+        <div class="grupo">
+          <h3>Acompañantes</h3>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Tostones o Maduros</span>
+              <span class="puntos"></span>
+              <span class="precio">$5</span>
+            </div>
+          </div>
+
+          <div class="plato">
+            <div class="linea">
+              <span class="nombre">Habichuelas con Dulce</span>
+              <span class="puntos"></span>
+              <span class="precio">$6</span>
+            </div>
+            <span class="desc">Solo en Cuaresma. Es tradición y no la rompemos.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DÓNDE ================= -->
+  <section id="donde" class="env">
+    <div class="cabecera-seccion">
+      <p class="rotulo">La ruta</p>
+      <h2 class="titulo-seccion">Somos un truck. Nos movemos.</h2>
+      <p>
+        Reportamos nuestra ubicación semanal a Gaston County Environmental Health, así que la ruta
+        es fija y publicada. <em>Same spots, same times, every week.</em>
+      </p>
+    </div>
+
+    <div class="semana">
+      <div class="dia">
+        <span class="dow">Lun</span>
+        <span class="horas">6:30 – 10:00 AM</span>
+        <span class="sitio">Corredor industrial, N. Myrtle School Rd</span>
+        <span class="nota">Desayuno para el turno de la mañana</span>
+      </div>
+      <div class="dia">
+        <span class="dow">Mar – Jue</span>
+        <span class="horas">11:00 AM – 2:00 PM</span>
+        <span class="sitio">Franklin Blvd, frente al área de CaroMont</span>
+        <span class="nota">Almuerzo de turno · pedidos por teléfono listos en 10 min</span>
+      </div>
+      <div class="dia">
+        <span class="dow">Vie</span>
+        <span class="horas">5:00 – 10:00 PM</span>
+        <span class="sitio">Downtown Gastonia · distrito C-3</span>
+        <span class="nota">Cierre a las 10 PM por ordenanza de la ciudad</span>
+      </div>
+      <div class="dia">
+        <span class="dow">Sáb</span>
+        <span class="horas">12:00 – 9:00 PM</span>
+        <span class="sitio">FUSE District · CaroMont Health Park</span>
+        <span class="nota">Días de juego de los Ghost Peppers y eventos del parque</span>
+      </div>
+      <div class="dia">
+        <span class="dow">Dom</span>
+        <span class="horas">12:00 – 6:00 PM</span>
+        <span class="sitio">Sancocho · ubicación anunciada por Instagram</span>
+        <span class="nota">Una olla. Cuando se acaba, se acaba</span>
+      </div>
+      <div class="dia cerrado">
+        <span class="dow">Cerrado</span>
+        <span class="horas">Todo el día</span>
+        <span class="sitio">Día de comisaría</span>
+        <span class="nota">Prep, compras e inspección. Volvemos el lunes</span>
+      </div>
+    </div>
+
+    <p class="aviso-ruta">
+      <strong>Antes de salir:</strong>
+      confirma la parada del día en Instagram — el clima y los eventos privados nos mueven.
+    </p>
+  </section>
+
+  <!-- ================= CATERING ================= -->
+  <section class="env">
+    <div class="catering">
+      <div>
+        <div class="cabecera-seccion" style="margin-bottom:0">
+          <p class="rotulo">Catering y eventos</p>
+          <h2 class="titulo-seccion">Llevamos el truck completo a tu evento.</h2>
+        </div>
+        <ul>
+          <li><strong>Almuerzos corporativos</strong> — turnos de hospital, plantas y oficinas en Gaston County. Menú fijo, servicio en 90 minutos.</li>
+          <li><strong>Bodas y quinceañeras</strong> — servicio de noche completo, con estación de sancocho o de picadera.</li>
+          <li><strong>Cervecerías y festivales</strong> — traemos nuestro propio toldo, mesas y generador.</li>
+          <li><strong>Cumpleaños y bautizos</strong> — desde 25 personas, en tu patio o en el parque.</li>
+        </ul>
+      </div>
+
+      <div class="cotizar">
+        <h3>Pide tu cotización</h3>
+        <p>Dinos la fecha, cuánta gente y dónde. Te respondemos el mismo día con precio cerrado, sin cargos escondidos.</p>
+        <p class="desde">Desde $18 por persona · mínimo 25</p>
+        <a class="btn" href="#contacto">Cotizar mi evento</a>
+        <p style="font-size:.85rem">Seguro de responsabilidad civil y permiso de Gaston County al día — te mandamos los documentos si tu local los pide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORIA ================= -->
+  <section class="env">
+    <div class="historia">
+      <div>
+        <div class="cabecera-seccion" style="margin-bottom:1.6rem">
+          <p class="rotulo">De dónde venimos</p>
+          <h2 class="titulo-seccion">El caldero es el mismo.</h2>
+        </div>
+        <p>
+          Empezamos cocinando para la familia los domingos. La gente empezó a preguntar si vendíamos.
+          Después preguntaban si podíamos llevar. Un día la respuesta fue sí, y compramos el truck.
+        </p>
+        <p>
+          No cambiamos las recetas para que gusten más. El agrio de naranja se hace la noche antes,
+          las habichuelas se guisan lento, y el sofrito se pica a mano. Si tu abuela lo hacía así,
+          nosotros también.
+        </p>
+        <p>
+          Gastonia nos recibió bien. Ahora nos toca devolver el favor, un caldero a la vez.
+        </p>
+      </div>
+
+      <div class="sellos">
+        <div class="sello">
+          <span class="k">Permiso</span>
+          <span class="v">Mobile Food Unit · Gaston County Environmental Health</span>
+        </div>
+        <div class="sello">
+          <span class="k">Comisaría</span>
+          <span class="v">Cocina comercial licenciada en Gastonia</span>
+        </div>
+        <div class="sello">
+          <span class="k">Certificación</span>
+          <span class="v">Certified Food Protection Manager (ServSafe)</span>
+        </div>
+        <div class="sello">
+          <span class="k">Pagos</span>
+          <span class="v">Efectivo · Tarjeta · Zelle · Cash App</span>
+        </div>
+        <div class="sello">
+          <span class="k">Idiomas</span>
+          <span class="v">Se habla español y English</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PIE ================= -->
+  <footer id="contacto" class="pie">
+    <div class="env">
+      <div class="contacto">
+        <div>
+          <p class="k">Pedidos y cotizaciones</p>
+          <a href="tel:+17045550142">(704) 555-0142</a>
+          <p class="sub">Llama o manda texto · 7 AM – 9 PM</p>
+        </div>
+        <div>
+          <p class="k">Correo</p>
+          <a href="mailto:hola@labanderatruck.com">hola@labanderatruck.com</a>
+          <p class="sub">Catering y eventos corporativos</p>
+        </div>
+        <div>
+          <p class="k">Ubicación del día</p>
+          <a href="#donde">@labanderatruck</a>
+          <p class="sub">Instagram · publicamos la parada cada mañana</p>
+        </div>
+        <div>
+          <p class="k">Base</p>
+          <p>Gastonia, Carolina del Norte</p>
+          <p class="sub">Servimos todo Gaston County y el oeste de Charlotte</p>
+        </div>
+      </div>
+
+      <div class="cierre">
+        <span class="marca">La Bandera</span>
+        <span>Comida dominicana sobre ruedas · Gastonia, NC</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

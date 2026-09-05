@@ -1,0 +1,8 @@
+.vercel
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+
+# Investigacion de negocio: se queda local, no va al repo ni al hosting
+INVESTIGACION-FOOD-TRUCK-GASTONIA.md
