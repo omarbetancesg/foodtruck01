@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglés para el truck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE everyday: a practical course for the La Bandera crew, warm and direct
+   IDEA the order ticket hanging on the truck's ticket rail, under the string lights
+   PICTURE a large paper comanda that is both the flashcard and the customer role-play
+   COLOUR La Bandera at night: bottle-green ground, cream paper, achiote accent, maduro gold for lights and progress
+   TYPE Alfa Slab One for names, Barlow Condensed for English phrases and labels, Karla for text
+   LAYOUT laptop: title and progress across the top, lesson strip, ticket (sticky) beside the phrase list; phone: title, ticket, list */
+:root{color-scheme:dark;--bg:#0C2419;--leaf:#143A28;--rule:#24583D;--cream:#F4E9D2;--dim:#B9AF98;--achiote:#FF6B1A;--maduro:#F2C14E;--paper:#F6ECD6;--ink:#1D1A14;--ink2:#5E5646;--line:#CDBF9F;--red:#A8360B;--ok:#1F6B45}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--cream);font:16.5px/1.55 Karla,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--maduro);outline-offset:2px}
+.band{padding-inline:max(5vw,16px,calc((100% - 1240px)/2))}
+.lights{display:block;width:100%;height:56px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:end;padding-bottom:22px}
+h1{font:400 clamp(34px,5.2vw,54px)/1.05 "Alfa Slab One",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--dim);max-width:62ch}
+.tot{text-align:right}
+.tot b{display:block;font:700 clamp(40px,5vw,56px)/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--maduro);white-space:nowrap}
+.tot small{font-size:.5em;color:var(--dim)}
+.tot>span{color:var(--dim);font-size:15px}
+.bar{height:8px;background:var(--leaf);border-radius:4px;overflow:hidden;margin-top:8px;min-width:200px}
+.bar i{display:block;height:100%;background:var(--maduro);border-radius:4px;transition:width .4s}
+.tabs{position:relative;display:flex;gap:8px;overflow-x:auto;padding-block:4px 16px;border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.tab{flex:1 0 150px;background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:10px 14px 10px;text-align:left;min-height:44px}
+.tab .n{display:block;font:600 18px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+.tab .c{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.tab .bar{height:4px;min-width:0;margin-top:8px;background:var(--bg)}
+.tab[aria-selected=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.tab[aria-selected=true] .c{color:var(--ink2)}
+.tab[aria-selected=true] .bar{background:#DDD0B3}
+.tab[aria-selected=true] .bar i{background:var(--achiote)}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;padding-block:30px 56px}
+.hang{position:sticky;top:16px}
+.rail{position:relative;z-index:2;height:16px;border-radius:8px;background:linear-gradient(#EEEBE4,#A3A199 55%,#6F6D66);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.clip{position:absolute;z-index:3;top:4px;left:50%;width:54px;height:22px;margin-left:-27px;border-radius:4px;background:linear-gradient(#D9D6CF,#8E8C85)}
+.ticket{position:relative;margin:-6px 16px 0;background:var(--paper);color:var(--ink);padding:34px clamp(18px,3vw,30px) 26px;box-shadow:0 22px 30px -20px rgba(0,0,0,.8)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:conic-gradient(from -45deg at 50% 100%,var(--paper) 90deg,transparent 0) 0 0/14px 7px repeat-x}
+.tk-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:16px}
+.tk-head b{font:400 19px/1.15 "Alfa Slab One",Georgia,serif}
+.tk-head span{font:600 16px "Barlow Condensed",sans-serif;color:var(--ink2);white-space:nowrap}
+.modes{display:grid;grid-template-columns:1fr 1fr;background:#E8DCC1;border-radius:10px;padding:4px;margin-bottom:22px}
+.modes button{border:0;background:none;border-radius:7px;min-height:42px;font-weight:700;color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.k{margin:0 0 6px;font:600 16px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--red)}
+.es{font:600 clamp(21px,2.5vw,27px)/1.28 Karla,sans-serif;margin:0 0 20px;text-wrap:balance}
+.en{font:700 clamp(30px,3.8vw,42px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 8px;text-wrap:balance}
+.pr{margin:0;font-style:italic;color:var(--ink2)}
+.rv{animation:up .28s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.blank{display:grid;place-items:center;width:100%;min-height:132px;border:2px dashed var(--line);border-radius:12px;background:#FBF5E8;color:var(--ink2);font-weight:600;padding:16px;text-align:center}
+.blank:hover{border-color:var(--achiote);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:none;font-weight:700;color:var(--ink)}
+.btn svg{width:19px;height:19px}
+.btn.p{background:var(--achiote);border-color:var(--achiote)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.sm{border-width:1.5px;padding:0 12px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:14px;border-top:2px dashed var(--line);font-size:14px;color:var(--ink2);text-align:center}
+.said{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:18px}
+.said .en{margin:0}
+.ic2{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;display:grid;place-items:center;color:var(--ink)}
+.ic2 svg{width:22px;height:22px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin-bottom:8px;border-radius:10px;border:2px solid var(--line);background:#FBF5E8;font-weight:600;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:#D9EDDF}
+.opt.wrong{border-color:var(--red);background:#F6DACB}
+.fb{margin-top:8px;padding:12px 14px;border-radius:10px;background:#EDE2C9}
+.fb p{margin:0}
+.fb p+p{margin-top:4px;color:var(--ink2)}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
+h2{font:400 clamp(26px,3vw,34px)/1.1 "Alfa Slab One",Georgia,serif;margin:0;text-wrap:balance}
+.spd{display:flex;border:1px solid var(--rule);border-radius:10px;padding:3px;gap:3px}
+.spd button{border:0;background:none;border-radius:7px;min-height:38px;padding:0 12px;font-size:15px;color:var(--dim)}
+.spd button[aria-pressed=true]{background:var(--leaf);color:var(--cream)}
+.ld{color:var(--dim);margin:8px 0 18px;max-width:62ch}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--rule)}
+.ph.cur{background:var(--leaf)}
+.pick{border:0;background:none;text-align:left;padding:4px 2px;border-radius:6px}
+.pick .e{display:block;font:600 21px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.pick .s{display:block;font-size:15.5px;margin-top:2px}
+.pick .p{display:block;font-size:14px;font-style:italic;color:var(--dim)}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:none;display:grid;place-items:center;color:var(--maduro)}
+.ic svg{width:20px;height:20px}
+.chk{color:var(--rule)}
+.chk[aria-pressed=true]{background:var(--maduro);border-color:var(--maduro);color:var(--ink)}
+.tip{margin-top:26px;background:var(--leaf);border-radius:12px;padding:16px 18px}
+.tip h3{font:600 21px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--maduro);margin:0 0 4px}
+.tip p{margin:0}
+.foot{background:#0A1E14;border-top:3px solid var(--maduro);padding-block:36px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px;color:var(--dim);font-size:15.5px}
+.foot h3{font:600 20px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--cream);margin:0 0 6px}
+.foot p{margin:0 0 8px}
+.foot b{color:var(--cream)}
+.reset{margin-top:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--cream)}
+.reset.sure{border-color:var(--achiote);color:var(--achiote)}
+.noaudio .say,.noaudio .spd{display:none}
+.noaudio .ph{grid-template-columns:minmax(0,1fr) 44px}
+.na{display:none}
+.noaudio .na{display:block;color:var(--maduro)}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr);gap:34px}.hang{position:static}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.tot{text-align:left}.ticket{margin-inline:8px}.nav .lbl,.modes .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<svg class="lights" id="lights" aria-hidden="true"></svg>
+<header class="band top">
+  <div>
+    <h1>Inglés para el truck</h1>
+    <p class="lead">Curso práctico para el equipo de La Bandera: siete lecciones con lo que se dice y se oye en la ventanilla, desde «What can I get you?» hasta el día del inspector.</p>
+  </div>
+  <div class="tot" aria-live="polite">
+    <b><span id="tk">0</span><small> / <span id="tt">0</span></small></b>
+    <span>frases aprendidas</span>
+    <div class="bar"><i id="tb" style="width:0"></i></div>
+  </div>
+</header>
+<nav class="band tabs" id="tabs" role="tablist" aria-label="Lecciones"></nav>
+<main class="band work">
+  <section class="hang" id="hang" aria-label="Práctica">
+    <div class="rail"></div><div class="clip"></div>
+    <div class="ticket">
+      <div class="tk-head"><b id="tkl">Comanda</b><span id="tkn"></span></div>
+      <div class="modes" role="group" aria-label="Modo de práctica">
+        <button data-m="cards" aria-pressed="true">Tarjetas</button>
+        <button data-m="talk" aria-pressed="false">Atiende<span class="lbl"> al cliente</span></button>
+      </div>
+      <div id="tkb"></div>
+    </div>
+  </section>
+  <section aria-labelledby="lt">
+    <div class="lh">
+      <h2 id="lt">Lección</h2>
+      <div class="spd" role="group" aria-label="Velocidad del audio">
+        <button data-sp="0" aria-pressed="true">Normal</button>
+        <button data-sp="1" aria-pressed="false">Lento</button>
+      </div>
+    </div>
+    <p class="ld" id="ld"></p>
+    <ol class="list" id="list"></ol>
+    <aside class="tip"><h3>Ojo</h3><p id="tip"></p></aside>
+  </section>
+</main>
+<footer class="band foot">
+  <div>
+    <h3>Cómo practicar</h3>
+    <p><b>Tarjetas:</b> lee la frase en español, dila en inglés en voz alta y después voltea la comanda. Marca «Ya me la sé» solo si te salió sin mirar.</p>
+    <p><b>Atiende al cliente:</b> oye lo que dice el cliente y escoge la mejor respuesta. Diez minutos antes de abrir, una lección por semana.</p>
+  </div>
+  <div>
+    <h3>Cómo leer la pronunciación</h3>
+    <p>Está escrita como se leería en español. La tilde marca dónde va la fuerza; la <b>j</b> es la h suave inglesa (como la j dominicana); la <b>z</b> es la th: punta de la lengua entre los dientes.</p>
+    <p>Es una ayuda: el audio y los clientes mandan.</p>
+    <p class="na">Este navegador no tiene voz en inglés. Ábrelo en Chrome o Safari para oír las frases.</p>
+  </div>
+  <div>
+    <h3>Tu progreso</h3>
+    <p>Se guarda en este teléfono o computadora; cada persona del equipo lleva el suyo.</p>
+    <button class="reset" id="reset">Borrar mi progreso</button>
+  </div>
+</footer>
+<script>
+{
+const L=[
+{id:"saludo",n:"Saludar y tomar la orden",d:"Lo primero que sale por la ventanilla: saludar, tomar la orden y llamar el nombre cuando está lista.",
+tip:"En EE.UU. el cliente pide con «Can I get…?» o «Can I have…?». No te está preguntando si puede: ya está pidiendo. Responde «Sure!», «You got it!» o «Coming right up!».",
+ph:[["Hi! Welcome to La Bandera.","¡Hola! Bienvenido a La Bandera.","jái, uél-com tu la bandera"],
+["What can I get you?","¿Qué le sirvo?","uát can ái guét iú"],
+["Are you ready to order?","¿Ya sabe lo que va a pedir?","ar iú rédi tu órder"],
+["Take your time.","Tómese su tiempo.","téik iór táim"],
+["Anything to drink?","¿Algo de tomar?","éni-zing tu drink"],
+["Would you like to add tostones?","¿Le agrego tostones?","úd iú láik tu ad tostones"],
+["Can I get a name for the order?","¿Me da un nombre para la orden?","can ái guét a néim for di órder"],
+["It'll be ready in about ten minutes.","Estará lista en unos diez minutos.","íd-ol bi rédi in abáut ten mínits"],
+["Order up for María!","¡Orden lista para María!","órder ap for maría"],
+["Sorry, could you say that again?","Perdón, ¿me lo repite?","sóri, cud iú séi dat aguén"],
+["Have a great day!","¡Que tenga un buen día!","jav a gréit déi"]],
+talk:[["Hi, can I get a Pica Pollo?","Hola, ¿me da un Pica Pollo?","Sure! Anything to drink?","No, you can't get it.","I'm fine, thank you.","«Can I get» es pedir, no pedir permiso."],
+["What's good here?","¿Qué está bueno aquí?","Everything! But I recommend La Bandera.","Yes, it's good here.","Here is the truck."],
+["How long is it going to take?","¿Cuánto se va a tardar?","About ten minutes.","It's very long.","Ten dollars."],
+["It's for Mike.","Es a nombre de Mike.","Got it, Mike. It'll be ready soon.","Mike is not here.","You're welcome, Mike."]]},
+{id:"menu",n:"Explicar el menú",d:"Cómo explicar cada plato a alguien que nunca ha comido dominicano. Es la pregunta que más vas a oír.",
+tip:"Alarga la i en beans, cheese, meat y beef: bíins, chíis, míit, bíif. Si la dices corta, cambia la palabra: «bins» son zafacones. Y plantain casi siempre suena PLÁN-tin; algunos dicen plan-TÉIN, y las dos se entienden.",
+ph:[["It's mashed green plantains with fried salami, cheese, and eggs.","Es plátano verde majado con salami frito, queso y huevo. (el mangú)","its mashd grin plán-tins wiz fráid salámi, chíis, and egs"],
+["Rice, red beans, your choice of meat, and a salad.","Arroz, habichuelas rojas, la carne que usted escoja y ensalada. (la bandera)","ráis, red bíins, iór chóis ov míit, and a sálad"],
+["Fried chicken marinated in sour orange.","Pollo frito marinado en naranja agria. (el pica pollo)","fráid chíken mári-neided in sáur órinch"],
+["Tostones are fried green plantains.","Los tostones son plátano verde frito.","tostones ar fráid grin plán-tins"],
+["Maduros are sweet ripe plantains.","Los maduros son plátano maduro, dulce.","maduros ar suíit ráip plán-tins"],
+["Fried pork with crispy skin and boiled yuca.","Cerdo frito con su cuerito y yuca hervida. (el chicharrón)","fráid pork wiz críspi skin and bóild iúca"],
+["A thick stew with seven meats. Weekends only.","Un caldo espeso con siete carnes. Solo los fines de semana. (el sancocho)","a zik stu wiz séven míits. uíkends ónli"],
+["Orange juice with milk. It tastes like a Creamsicle.","Jugo de naranja con leche. Sabe a paleta de crema. (el morir soñando)","órinch yus wiz milk. it téists láik a críim-sicol"],
+["It's passion fruit juice.","Es jugo de chinola.","its páshon frut yus"],
+["Chicken, beef, or cheese?","¿Pollo, res o queso? (las empanadas)","chíken, bíif, or chíis"],
+["It comes with rice and beans.","Viene con arroz y habichuelas.","it cams wiz ráis and bíins"],
+["It's our most popular dish.","Es nuestro plato más pedido.","its áuer móust pápiular dish"]],
+talk:[["What's mangú?","¿Qué es el mangú?","Mashed green plantains with salami, cheese, and eggs.","It's a drink with milk.","It's very good, thank you."],
+["Can I get the sancocho?","¿Me da el sancocho? (un miércoles)","Sorry, sancocho is weekends only.","Sancocho is a soup, yes.","Yes, it's weekend.","El sancocho solo sale sábado y domingo."],
+["What kind of empanadas do you have?","¿De qué son las empanadas?","Chicken, beef, or cheese.","Four dollars each.","They are very hot."],
+["What does La Bandera come with?","¿Con qué viene La Bandera?","Rice, red beans, meat, and a salad.","With a fork and a napkin.","It comes in ten minutes."]]},
+{id:"pagos",n:"Números, precios y pagos",d:"Precios, total, cambio y formas de pago. Aquí se confunden fifteen y fifty: ojo con la fuerza de la palabra.",
+tip:"Fifteen y fifty se confunden fácil. En -teen la fuerza va al final (fif-TÍIN); en -ty va al principio (FÍF-ti). Además, en EE.UU. la t de -ty suena casi como d: «tuéni», «fífdi». Si el cliente duda, enséñale el total en la pantalla.",
+ph:[["That'll be fourteen dollars.","Son catorce dólares.","dád-ol bi for-tíin dálars"],
+["Your total is twenty-seven fifty.","Su total es veintisiete con cincuenta.","iór tóudal is tuéni-séven fífdi"],
+["Cash or card?","¿Efectivo o tarjeta?","cash or card"],
+["We take cash, card, Zelle, and Cash App.","Aceptamos efectivo, tarjeta, Zelle y Cash App.","ui téik cash, card, zel, and cash ap"],
+["Tap or insert your card here.","Acerque o inserte la tarjeta aquí.","tap or insért iór card jíer"],
+["Out of twenty?","¿De veinte? (al recibir un billete de $20)","áud ov tuéni"],
+["Here's your change.","Aquí tiene su cambio.","jíers iór chéinch"],
+["Would you like a receipt?","¿Quiere recibo?","úd iú láik a risíit"],
+["Sorry, the card didn't go through.","Perdón, la tarjeta no pasó.","sóri, de card dídent góu zru"],
+["Keep the change.","Quédese con el cambio. (lo dice el cliente)","kíip de chéinch"],
+["Thank you, we appreciate it!","¡Gracias, se lo agradecemos!","zénk iú, ui aprí-shieit it"]],
+talk:[["How much is the Yaroa?","¿Cuánto cuesta la Yaroa?","Thirteen dollars.","Thirty dollars.","It has cheese and meat.","La Yaroa cuesta $13: thirteen, no thirty (30)."],
+["Do you take Zelle?","¿Aceptan Zelle?","Yes, we take Zelle and Cash App.","No, take it.","Zelle is a bank."],
+["Here's a twenty.","Aquí tiene veinte.","Thanks! Here's your change.","That's twenty, yes.","No receipt for you."],
+["Can I get a receipt?","¿Me da un recibo?","Sure, here you go.","Yes, you can receive.","The receipt is fourteen."]]},
+{id:"preguntas",n:"Lo que pregunta el cliente",d:"Picante, ingredientes, alergias, tiempo de espera y dónde va a estar el truck mañana.",
+tip:"Con una alergia (allergy) nunca adivines: di «Let me check with the cook» y confirma los ingredientes. En EE.UU. las nueve alergias principales son milk (leche), eggs (huevo), fish (pescado), shellfish (mariscos), tree nuts (nueces), peanuts (maní), wheat (trigo), soy (soya) y sesame (ajonjolí).",
+ph:[["Is it spicy?","¿Pica? (lo pregunta el cliente)","is it spáisi"],
+["It's not spicy, but we have hot sauce.","No pica, pero tenemos salsa picante.","its nat spáisi, bat ui jav jat sas"],
+["What's in it?","¿Qué lleva? (lo pregunta el cliente)","uáts in it"],
+["Can I get it without onions?","¿Me lo da sin cebolla?","can ái guét it uizáut ánions"],
+["Can I get the sauce on the side?","¿Me pone la salsa aparte?","can ái guét de sas on de sáid"],
+["Does it have nuts?","¿Tiene nueces o maní?","das it jav nats"],
+["Let me check with the cook.","Déjeme preguntarle al cocinero.","let mi chek wiz de cuk"],
+["Do you have anything vegetarian?","¿Tienen algo vegetariano?","du iú jav éni-zing vechetérian"],
+["How long is the wait?","¿Cuánto hay que esperar?","jáu long is de uéit"],
+["Where are you tomorrow?","¿Dónde van a estar mañana?","uér ar iú tumárou"],
+["Check our Instagram. We post our spot every morning.","Mire nuestro Instagram. Publicamos la parada cada mañana.","chek áuer ínsta-gram. ui póust áuer spat évri mórning"],
+["Do you do catering?","¿Hacen catering?","du iú du kéidering"]],
+talk:[["Is the pica pollo spicy?","¿El pica pollo pica?","No, it's not spicy. We have hot sauce on the side.","Yes, it's chicken.","It's very cold."],
+["I'm allergic to peanuts. Is that okay?","Soy alérgico al maní. ¿Puedo comerlo?","Let me check with the cook to be sure.","No problem, just eat it.","Peanuts are three dollars.","Con una alergia nunca se adivina: se pregunta."],
+["Where are you guys on Friday?","¿Dónde van a estar el viernes?","Downtown Gastonia, from five to ten.","We're fine, thanks.","Friday is a good day.","Los viernes el truck está en Downtown Gastonia de 5 a 10 PM."],
+["Can I get it without onions?","¿Me lo da sin cebolla?","Sure, no onions.","Onions are good for you.","Yes, with extra onions."]]},
+{id:"problemas",n:"Problemas y quejas",d:"Cuando se acaba algo, la orden sale mal o la máquina no pasa la tarjeta.",
+tip:"Una queja se calma en tres pasos: discúlpate («I'm so sorry»), arréglalo («Let me fix that») y, si hace falta, un detalle («It's on the house»). Nunca discutas de quién fue la culpa delante de la fila.",
+ph:[["Sorry, we're sold out of sancocho.","Perdón, se nos acabó el sancocho.","sóri, uír sóuld áut ov sancocho"],
+["I'm so sorry about that.","Lo siento mucho.","áim sóu sóri abáut dat"],
+["Let me fix that for you.","Déjeme arreglarle eso.","let mi fiks dat for iú"],
+["That's not what I ordered.","Eso no es lo que pedí. (lo dice el cliente)","dats nat uát ái órderd"],
+["Let me make you a new one.","Déjeme hacerle uno nuevo.","let mi méik iú a niú uán"],
+["Sorry for the wait.","Perdón por la espera.","sóri for de uéit"],
+["Just a couple more minutes.","Solo un par de minutos más.","yast a cápol mor mínits"],
+["You forgot my drink.","Se le olvidó mi bebida. (lo dice el cliente)","iú forgát mai drink"],
+["Here you go. It's on the house.","Aquí tiene. Va por la casa.","jíer iú góu. its on de jáus"],
+["The card machine is down right now.","La máquina de tarjetas no está funcionando.","de card mashíin is dáun ráit náu"],
+["We can take cash, Zelle, or Cash App.","Podemos cobrar en efectivo, Zelle o Cash App.","ui can téik cash, zel, or cash ap"]],
+talk:[["I ordered chicken, but this is beef.","Pedí pollo, pero esto es res.","I'm so sorry. Let me make you a new one.","Beef is good too.","No, you ordered beef."],
+["It's been twenty minutes!","¡Ya van veinte minutos!","Sorry for the wait. Just a couple more minutes.","Twenty dollars, please.","Yes, it's twenty."],
+["Do you still have sancocho?","¿Todavía les queda sancocho?","Sorry, we're sold out. Come early next weekend!","Yes, it's sold.","The sancocho is on the house."],
+["Your card machine isn't working?","¿No les funciona la máquina?","It's down right now, but we take cash, Zelle, or Cash App.","Yes, it's working, sorry.","The machine is cash."]]},
+{id:"telefono",n:"Teléfono y catering",d:"Órdenes por teléfono para recoger y clientes que quieren el truck en su evento.",
+tip:"Deletrear es lo que más falla por teléfono. Las letras traicioneras: A (éi), E (íi), I (ái), G (yíi), J (yéi), H (éich), R (ar), Y (uái). Por ejemplo, Smith se deletrea es, em, ái, tíi, éich.",
+ph:[["La Bandera, how can I help you?","La Bandera, ¿en qué le puedo ayudar?","la bandera, jáu can ái jelp iú"],
+["Is this for pickup?","¿Es para recoger?","is dis for pík-ap"],
+["Can I get your name and phone number?","¿Me da su nombre y su teléfono?","can ái guét iór néim and fóun námber"],
+["Can you spell that for me?","¿Me lo deletrea?","can iú spel dat for mi"],
+["Let me read it back to you.","Déjeme repetírselo para confirmar.","let mi ríid it bak tu iú"],
+["We'll have it ready when you get here.","Se lo tenemos listo cuando llegue.","uíl jav it rédi uén iú guét jíer"],
+["How many people is the event for?","¿Para cuántas personas es el evento?","jáu méni pípol is di ivént for"],
+["What's the date and time?","¿Qué fecha y a qué hora?","uáts de déit and táim"],
+["Where is the event?","¿Dónde es el evento?","uér is di ivént"],
+["Birthday parties start at twenty-five people.","Los cumpleaños son desde veinticinco personas.","bérz-dei párdis start at tuéni-fáiv pípol"],
+["I'll text you a quote today.","Hoy le mando el precio por texto.","áil tekst iú a kuóut tudéi"]],
+talk:[["Hi, I'd like to place an order for pickup.","Hola, quiero hacer una orden para recoger.","Sure! What can I get you?","Pickup is a truck.","The place is Gastonia."],
+["It's for a company lunch, about forty people.","Es para un almuerzo de la compañía, unas cuarenta personas.","Great. What's the date and time?","Forty dollars, please.","Lunch is good."],
+["My name is Siobhan.","Me llamo Siobhan.","Can you spell that for me?","Nice name, bye!","My name is La Bandera.","Con un nombre difícil, siempre pide que lo deletreen."],
+["Can you send me a price?","¿Me puede mandar un precio?","Of course. I'll text you a quote today.","The price is a quote.","Yes, send me."]]},
+{id:"inspeccion",n:"Inspector y proveedores",d:"El día de comisaría: la inspección de Gaston County Environmental Health y los pedidos a los proveedores.",
+tip:"El inspector habla en Fahrenheit. Caliente: 135 °F o más (57 °C). Frío: 41 °F o menos (5 °C). Entre 41 y 135 °F está la zona de peligro (danger zone), donde la comida no puede quedarse.",
+ph:[["Good morning. Here's our permit.","Buenos días. Aquí está nuestro permiso.","gud mórning. jíers áuer pérmit"],
+["Hot food stays at 135 degrees or above.","La comida caliente se mantiene a 135 °F o más.","jat fud stéis at uán jándred zérdi-fáiv digríis or abáv"],
+["Cold food stays at 41 degrees or below.","La comida fría se mantiene a 41 °F o menos.","cóuld fud stéis at fórdi-uán digríis or bilóu"],
+["Here's our temperature log.","Aquí está el registro de temperaturas.","jíers áuer témpra-chur lag"],
+["The hand-washing sink is right here.","El lavamanos está aquí mismo.","de jand-uáshing sink is ráit jíer"],
+["We test the sanitizer with strips.","Medimos el desinfectante con tiritas.","ui test de sáni-táiser wiz strips"],
+["I'd like to order fifty pounds of plantains.","Quiero pedir cincuenta libras de plátanos.","áid láik tu órder fífdi páunds ov plán-tins"],
+["When is the delivery?","¿Cuándo es la entrega?","uén is de delíveri"],
+["Can I get an invoice?","¿Me da la factura?","can ái guét an ín-vois"],
+["This case is damaged.","Esta caja llegó dañada.","dis kéis is dámecht"],
+["Can you give me a better price?","¿Me puede dejar el precio más bajo?","can iú guiv mi a béder práis"]],
+talk:[["Can I see your permit?","¿Me enseña su permiso?","Of course. Here it is.","Yes, you can see.","The permit is good, thanks."],
+["What temperature is your cooler?","¿A qué temperatura está su nevera?","It's at 38 degrees.","It's at 50 degrees.","It's very cool, thanks.","La nevera tiene que estar a 41 °F o menos. A 50 °F es una falta."],
+["Where do your employees wash their hands?","¿Dónde se lavan las manos sus empleados?","At the hand-washing sink, right here.","In the cooler.","They wash every day."],
+["Your order comes tomorrow morning.","Su pedido llega mañana temprano. (el proveedor)","Great. Can I get an invoice with it?","Tomorrow is a good morning.","Morning, thank you."]]}
+];
+
+const KEY="ingles-truck-v1";
+let P={known:{},best:{},slow:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object"){P.known=r.known||{};P.best=r.best||{};P.slow=!!r.slow}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const S={l:0,m:"cards",i:0,rev:false,q:0,pick:-1,score:0};
+const $=id=>document.getElementById(id);
+const known=l=>{const id=L[l].id;if(!Array.isArray(P.known[id]))P.known[id]=[];P.known[id]=P.known[id].filter(i=>Number.isInteger(i)&&i>=0&&i<L[l].ph.length);return P.known[id]};
+const isK=(l,i)=>known(l).includes(i);
+const setK=(l,i,v)=>{const k=known(l),j=k.indexOf(i);if(v&&j<0)k.push(i);if(!v&&j>=0)k.splice(j,1);save()};
+
+const hasTTS="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+let voice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==="en-US"&&/Samantha|Google US|Aria|Jenny|Ava/.test(x.name))||v.find(x=>x.lang==="en-US")||v.find(x=>/^en/.test(x.lang))||null}catch(e){}};
+if(hasTTS){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}}else document.documentElement.classList.add("noaudio");
+const say=t=>{if(!hasTTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(voice)u.voice=voice;u.rate=P.slow?.7:.95;speechSynthesis.speak(u)}catch(e){}};
+
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h4l5-4v14l-5-4h-4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ROT=[[0,1,2],[1,2,0],[2,0,1]];
+
+function totals(){let a=0,b=0;L.forEach((x,l)=>{a+=known(l).length;b+=x.ph.length});$("tk").textContent=a;$("tt").textContent=b;$("tb").style.width=(a/b*100).toFixed(1)+"%"}
+function tabs(){$("tabs").innerHTML=L.map((x,l)=>{const k=known(l).length,n=x.ph.length,b=P.best[x.id];return `<button class="tab" role="tab" id="t-${x.id}" aria-selected="${l===S.l}" data-l="${l}"><span class="n">${x.n}</span><span class="c">${k} de ${n} frases${b!=null?" · clientes "+b+"/"+x.talk.length:""}</span><span class="bar"><i style="width:${(k/n*100).toFixed(1)}%"></i></span></button>`}).join("")}
+function list(){const x=L[S.l];$("lt").textContent=x.n;$("ld").textContent=x.d;$("tip").textContent=x.tip;
+$("list").innerHTML=x.ph.map((p,i)=>`<li class="ph${S.m==="cards"&&i===S.i?" cur":""}"><button class="ic say" data-say="${i}" aria-label="Escuchar: ${p[0]}">${SPK}</button><button class="pick" data-i="${i}"><span class="e">${p[0]}</span><span class="s">${p[1]}</span><span class="p">${p[2]}</span></button><button class="ic chk" data-k="${i}" aria-pressed="${isK(S.l,i)}" aria-label="Ya me la sé">${CHK}</button></li>`).join("")}
+function ticket(){const x=L[S.l];$("tkl").textContent=x.n;
+document.querySelectorAll(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.m));
+if(S.m==="cards"){const p=x.ph[S.i],kn=known(S.l).length;$("tkn").textContent=(S.i+1)+" / "+x.ph.length;
+$("tkb").innerHTML=`<p class="k">¿Cómo se dice en inglés?</p><p class="es">${p[1]}</p>`+(S.rev?`<div class="rv"><p class="en">${p[0]}</p><p class="pr">Suena como: ${p[2]}</p><div class="acts"><button class="btn say" data-act="say">${SPK}Escuchar</button><button class="btn" data-act="again">Otra vez</button><button class="btn ok" data-act="know">Ya me la sé</button></div></div>`:`<button class="blank" data-act="rev">Dila en voz alta y toca aquí para ver la frase en inglés</button>`)+`<div class="nav"><button class="btn sm" data-act="prev" aria-label="Frase anterior">‹ <span class="lbl">Anterior</span></button><span>${isK(S.l,S.i)?"Esta ya te la sabes":"Te sabes "+kn+" de "+x.ph.length}</span><button class="btn sm" data-act="next" aria-label="Frase siguiente"><span class="lbl">Siguiente</span> ›</button></div>`;return}
+const t=x.talk;
+if(S.q>=t.length){$("tkn").textContent="Turno terminado";const all=S.score===t.length;
+$("tkb").innerHTML=`<p class="k">Resultado</p><p class="es">Atendiste ${t.length} clientes y le respondiste bien a ${S.score}.</p><p class="pr">${all?"Perfecto. Pasa a la siguiente lección.":"Repasa las frases de la lista y prueba otra ronda."}</p><div class="acts"><button class="btn p" data-act="restart">Otra ronda</button>${S.l<L.length-1?`<button class="btn" data-act="nextl">Siguiente lección</button>`:""}</div>`;return}
+const c=t[S.q],ord=ROT[(S.l*2+S.q)%3];$("tkn").textContent="Cliente "+(S.q+1)+" de "+t.length;
+const opts=ord.map(o=>`<button class="opt${S.pick<0?"":o===0?" right":o===S.pick?" wrong":""}" data-o="${o}"${S.pick>=0?" disabled":""}>${c[2+o]}</button>`).join("");
+$("tkb").innerHTML=`<p class="k">El cliente dice:</p><div class="said"><p class="en">${c[0]}</p><button class="ic2 say" data-act="sayc" aria-label="Escuchar al cliente">${SPK}</button></div><p class="k">¿Qué le respondes?</p><div>${opts}</div>`+(S.pick>=0?`<div class="fb rv"><p><b>${S.pick===0?"Bien dicho.":"Casi. La buena es la verde."}</b> El cliente dijo: «${c[1]}»</p>${c[5]?`<p>${c[5]}</p>`:""}</div><div class="acts"><button class="btn p" data-act="nextq">${S.q+1<t.length?"Siguiente cliente":"Ver resultado"}</button></div>`:"")}
+function render(){tabs();list();ticket();totals();document.querySelectorAll(".spd button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.sp==="1")===P.slow))}
+function step(d){const n=L[S.l].ph.length;S.i=(S.i+d+n)%n;S.rev=false;render()}
+function go(l){if(!L[l])return;S.l=l;S.i=0;S.rev=false;S.q=0;S.pick=-1;S.score=0;if(location.hash.slice(1)!==L[l].id)location.hash=L[l].id;render();showTab(true)}
+function showTab(sm){const t=$("t-"+L[S.l].id),c=$("tabs");if(t&&c.scrollWidth>c.clientWidth)c.scrollTo({left:Math.max(0,t.offsetLeft-24),behavior:sm?"smooth":"auto"})}
+
+let sure=false;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id==="reset"){if(!sure){sure=true;b.textContent="¿Seguro? Toca otra vez para borrar";b.classList.add("sure");return}P={known:{},best:{},slow:P.slow};save();sure=false;b.textContent="Progreso borrado";b.classList.remove("sure");render();return}
+if(b.classList.contains("tab")){go(+b.dataset.l);return}
+if(b.dataset.m){S.m=b.dataset.m;S.rev=false;S.pick=-1;S.q=0;S.score=0;render();return}
+if(b.dataset.sp!=null){P.slow=b.dataset.sp==="1";save();render();return}
+if(b.dataset.say!=null){say(L[S.l].ph[+b.dataset.say][0]);return}
+if(b.dataset.k!=null){const i=+b.dataset.k;setK(S.l,i,!isK(S.l,i));render();return}
+if(b.dataset.i!=null){S.m="cards";S.i=+b.dataset.i;S.rev=false;render();if(innerWidth<=860)$("hang").scrollIntoView({behavior:"smooth",block:"start"});return}
+if(b.dataset.o!=null){if(S.pick>=0)return;S.pick=+b.dataset.o;if(S.pick===0)S.score++;render();return}
+const x=L[S.l];
+switch(b.dataset.act){
+case "rev":S.rev=true;render();say(x.ph[S.i][0]);break;
+case "say":say(x.ph[S.i][0]);break;
+case "again":setK(S.l,S.i,false);step(1);break;
+case "know":setK(S.l,S.i,true);step(1);break;
+case "prev":step(-1);break;
+case "next":step(1);break;
+case "sayc":say(x.talk[S.q][0]);break;
+case "nextq":S.q++;S.pick=-1;if(S.q>=x.talk.length){const o=P.best[x.id];if(o==null||S.score>o)P.best[x.id]=S.score;save()}render();break;
+case "restart":S.q=0;S.pick=-1;S.score=0;render();break;
+case "nextl":go(S.l+1);window.scrollTo({top:0,behavior:"smooth"});break}
+});
+document.addEventListener("keydown",e=>{if(S.m!=="cards"||e.altKey||e.ctrlKey||e.metaKey||e.target.closest(".tabs"))return;if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
+addEventListener("hashchange",()=>{const l=L.findIndex(x=>x.id===location.hash.slice(1));if(l>=0&&l!==S.l)go(l)});
+
+const sv=$("lights");
+function lights(){const W=sv.clientWidth;if(!W)return;const n=Math.max(2,Math.round(W/240)),w=W/n;let path="",bulbs="";
+for(let k=0;k<n;k++){const x0=k*w,x1=x0+w,cx=x0+w/2,cy=34;path+=`M${x0.toFixed(1)} 4Q${cx.toFixed(1)} ${cy} ${x1.toFixed(1)} 4`;const m=Math.max(3,Math.round(w/48));
+for(let j=1;j<=m;j++){const t=j/(m+1),u=1-t,x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*4+2*u*t*cy+t*t*4;bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle cy="11" r="12" fill="#F2C14E" opacity=".12"/><rect x="-3" y="-1" width="6" height="6" rx="1" fill="#2E3029"/><ellipse cy="11" rx="4.6" ry="6.6" fill="url(#bulb)"/></g>`}}
+sv.innerHTML=`<defs><radialGradient id="bulb" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFF7D6"/><stop offset=".55" stop-color="#F2C14E"/><stop offset="1" stop-color="#E8862A"/></radialGradient></defs><path d="${path}" fill="none" stroke="#050F0A" stroke-width="2"/>${bulbs}`}
+const lightsRO=new ResizeObserver(lights);lightsRO.observe(sv);
+
+function start(d){d=d||{};const h=L.findIndex(x=>x.id===location.hash.slice(1));S.l=h>=0?h:(Number.isInteger(d.l)&&L[d.l]?d.l:0);if(d.m==="talk")S.m="talk";if(Number.isInteger(d.i)&&d.i>=0&&d.i<L[S.l].ph.length)S.i=d.i;render();showTab(false)}
+try{window.claude?.hot?.snapshot?.(()=>({l:S.l,m:S.m,i:S.i}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
